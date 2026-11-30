@@ -7,7 +7,7 @@ var API = SUPABASE_URL + "/functions/v1/charge-api";
 var PEND = new URLSearchParams(location.search).get("charger"); // dari QR charger: ?charger=<id colokan>
 var sb = supabase.createClient(SUPABASE_URL, ANON_KEY);
 var $app = document.getElementById("app");
-var S = { page: "home", sub: null, stopDlg: false, user: null, admin: false, tab: "charge", adminMenu: "sessions", outlets: [], tariff: 0, maxWh: 5000, sess: null, all: [], names: {}, outlet: 1, sig: "", profile: null, busy: {}, tgt: null, custom: "", mode: "poin", rp: 0, pwOpen: false, np1: "", np2: "", members: null, msq: "", unl: null, asq: "", coin: null, topup: null, tops: [], unpaid: [], ledger: [], rtab: "semua", topupOpen: false, tamt: 0, tsq: "", exFrom: "", exTo: "", exUser: "", pwShow: {}, wallets: {} };
+var S = { page: "home", sub: null, stopDlg: false, user: null, S.outlets.mapadmin: false, tab: "charge", adminMenu: "sessions", outlets: [], tariff: 0, maxWh: 5000, sess: null, all: [], names: {}, outlet: 1, sig: "", profile: null, busy: {}, tgt: null, custom: "", mode: "poin", rp: 0, pwOpen: false, np1: "", np2: "", members: null, msq: "", unl: null, asq: "", coin: null, topup: null, tops: [], unpaid: [], ledger: [], rtab: "semua", topupOpen: false, tamt: 0, tsq: "", exFrom: "", exTo: "", exUser: "", pwShow: {}, wallets: {} };
 (function () { var n = new Date(); S.exTo = ymd(n); S.exFrom = ymd(new Date(n.getFullYear(), n.getMonth(), 1)); })();
 
 function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -624,9 +624,6 @@ function adminView() {
   var rest = S.all.filter(function (x) { return x.payment_status !== "unpaid" && x.status !== "pending" && x.status !== "running"; });
   var sessionSection =
         S.outlets.map(function (o) {
-      return '<button class="big bad" data-act="off" data-v="' + o.id + '">OFF darurat ' + esc(o.name) + '</button>';
-    }).join("") +
-S.outlets.map(function (o) {
   return '<button class="big ' + (o.is_available ? "ghost" : "acc") + '" style="margin-top:8px" data-act="avail" data-v="' + o.id + '">' + (o.is_available ? "Nonaktifkan " : "Aktifkan ") + esc(o.name) + '</button>';
 }).join("") +
     '<div class="card warnbox"><b>Belum bayar (' + S.unpaid.length + ')</b>' + (S.unpaid.length ? S.unpaid.map(sessRow).join("") : '<p class="mute">Semua sesi sudah lunas.</p>') + '</div>' +
