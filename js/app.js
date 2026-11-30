@@ -7,7 +7,7 @@ var API = SUPABASE_URL + "/functions/v1/charge-api";
 var PEND = new URLSearchParams(location.search).get("charger"); // dari QR charger: ?charger=<id colokan>
 var sb = supabase.createClient(SUPABASE_URL, ANON_KEY);
 var $app = document.getElementById("app");
-var S = { page: "home", sub: null, stopDlg: false, user: null, S.outlets.mapadmin: false, tab: "charge", adminMenu: "sessions", outlets: [], tariff: 0, maxWh: 5000, sess: null, all: [], names: {}, outlet: 1, sig: "", profile: null, busy: {}, tgt: null, custom: "", mode: "poin", rp: 0, pwOpen: false, np1: "", np2: "", members: null, msq: "", unl: null, asq: "", coin: null, topup: null, tops: [], unpaid: [], ledger: [], rtab: "semua", topupOpen: false, tamt: 0, tsq: "", exFrom: "", exTo: "", exUser: "", pwShow: {}, wallets: {} };
+var S = { page: "home", sub: null, stopDlg: false, user: null, admin: false, tab: "charge", adminMenu: "sessions", outlets: [], tariff: 0, maxWh: 5000, sess: null, all: [], names: {}, outlet: 1, sig: "", profile: null, busy: {}, tgt: null, custom: "", mode: "poin", rp: 0, pwOpen: false, np1: "", np2: "", members: null, msq: "", unl: null, asq: "", coin: null, topup: null, tops: [], unpaid: [], ledger: [], rtab: "semua", topupOpen: false, tamt: 0, tsq: "", exFrom: "", exTo: "", exUser: "", pwShow: {}, wallets: {} };
 (function () { var n = new Date(); S.exTo = ymd(n); S.exFrom = ymd(new Date(n.getFullYear(), n.getMonth(), 1)); })();
 
 function esc(t) { return String(t == null ? "" : t).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
@@ -812,15 +812,6 @@ document.addEventListener("click", async function (e) {
       var sr = await api("/session/stop", {});
       toast(sr.action === "pending_cancelled" ? "Sesi dibatalkan" : "Perintah stop dikirim");
     }
-if (act === "avail") {
-  var ot = S.outlets.filter(function (x) { return String(x.id) === v; })[0];
-  if (!ot) return;
-  var nx = !ot.is_available;
-  var up = await sb.from("charge_outlets").update({ is_available: nx }).eq("id", ot.id).select();
-  if (up.error || !up.data || !up.data.length) throw new Error("Gagal mengubah status colokan");
-  S.loadedStatic = false;
-  toast(ot.name + (nx ? " diaktifkan" : " dinonaktifkan"));
-}
     if (act === "paid") await api("/admin/paid", { session_id: v });
     if (act === "cancel") await api("/admin/finish", { session_id: v, action: "cancel" });
     if (act === "finish") {
