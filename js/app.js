@@ -626,6 +626,9 @@ function adminView() {
         S.outlets.map(function (o) {
       return '<button class="big bad" data-act="off" data-v="' + o.id + '">OFF darurat ' + esc(o.name) + '</button>';
     }).join("") +
+S.outlets.map(function (o) {
+  return '<button class="big ' + (o.is_available ? "ghost" : "acc") + '" style="margin-top:8px" data-act="avail" data-v="' + o.id + '">' + (o.is_available ? "Nonaktifkan " : "Aktifkan ") + esc(o.name) + '</button>';
+}).join("") +
     '<div class="card warnbox"><b>Belum bayar (' + S.unpaid.length + ')</b>' + (S.unpaid.length ? S.unpaid.map(sessRow).join("") : '<p class="mute">Semua sesi sudah lunas.</p>') + '</div>' +
     (run.length ? '<div class="card"><b>Sedang berjalan (' + run.length + ')</b>' + run.map(sessRow).join("") + '</div>' : "") +
     '<div class="card"><b>Sesi selesai terbaru</b>' + (rest.map(sessRow).join("") || '<p class="mute">Belum ada sesi.</p>') + '</div>' +
@@ -812,6 +815,15 @@ document.addEventListener("click", async function (e) {
       var sr = await api("/session/stop", {});
       toast(sr.action === "pending_cancelled" ? "Sesi dibatalkan" : "Perintah stop dikirim");
     }
+if (act === "avail") {
+  var ot = S.outlets.filter(function (x) { return String(x.id) === v; })[0];
+  if (!ot) return;
+  var nx = !ot.is_available;
+  var up = await sb.from("charge_outlets").update({ is_available: nx }).eq("id", ot.id).select();
+  if (up.error || !up.data || !up.data.length) throw new Error("Gagal mengubah status colokan");
+  S.loadedStatic = false;
+  toast(ot.name + (nx ? " diaktifkan" : " dinonaktifkan"));
+}
     if (act === "paid") await api("/admin/paid", { session_id: v });
     if (act === "cancel") await api("/admin/finish", { session_id: v, action: "cancel" });
     if (act === "finish") {
