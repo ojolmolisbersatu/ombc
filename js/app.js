@@ -1,6 +1,6 @@
 // ===== KONFIGURASI (isi sendiri; anon key memang publik, JANGAN isi service role) =====
-var SUPABASE_URL = "https://yloxoxgvedepmegihver.supabase.co";
-var ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlsb3hveGd2ZWRlcG1lZ2lodmVyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc3Mzk4NDYsImV4cCI6MjEwMzMxNTg0Nn0.b74It13ynjkLSBqsvyuYbWmo0TkL0ztb1bj9d8TAerc";
+var SUPABASE_URL = "https://zyqsuaaskghtwghlnvja.supabase.co";
+var ANON_KEY = "sb_publishable_3Wq3G6Y3VUYsn7lRq1DwOg_3U9rEbaO";
 var QRIS_STATIC = "00020101021126570011ID.DANA.WWW011893600915303471271802090347127180303UMI51440014ID.CO.QRIS.WWW0215ID10265837741240303UMI5204739453033605802ID5916Semilir Semarang6013Kota Semarang6105501166304285A"; // dari OMB Nota Cas
 var API = SUPABASE_URL + "/functions/v1/charge-api";
 
@@ -818,7 +818,13 @@ document.addEventListener("click", async function (e) {
       if (!confirm("Selesaikan sesi dengan poin dari status terakhir perangkat?")) return;
       await api("/admin/finish", { session_id: v });
     }
-     if (act === "off") {
+     if (act === "avail") {
+      var ao = S.outlets.filter(function (x) { return String(x.id) === v; })[0];
+      var au = await sb.from("charge_outlets").update({ is_available: !ao.is_available }).eq("id", ao.id);
+      if (au.error) throw new Error("Gagal mengubah colokan");
+      S.loadedStatic = false;
+    }
+    if (act === "off") {
       var oid = parseInt(v, 10) || 1;
       if (!confirm("Matikan colokan " + oid + " sekarang?")) return;
       var res = await api("/admin/off", { outlet_id: oid });

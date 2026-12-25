@@ -1,7 +1,7 @@
 // Web admin mitra OMB Charger. Terpisah dari aplikasi pengguna: sesi login punya kunci sendiri (omb-admin-auth),
 // jadi masuk di sini tidak ikut masuk ke aplikasi pengguna, dan sebaliknya.
 (function () {
-  var SUPABASE_URL = "https://yloxoxgvedepmegihver.supabase.co", ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inlsb3hveGd2ZWRlcG1lZ2lodmVyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODc3Mzk4NDYsImV4cCI6MjEwMzMxNTg0Nn0.b74It13ynjkLSBqsvyuYbWmo0TkL0ztb1bj9d8TAerc";
+  var SUPABASE_URL = "https://zyqsuaaskghtwghlnvja.supabase.co", ANON_KEY = "sb_publishable_3Wq3G6Y3VUYsn7lRq1DwOg_3U9rEbaO";
   var sb = supabase.createClient(SUPABASE_URL, ANON_KEY, { auth: { storageKey: "omb-admin-auth" } });
   var root = document.getElementById("app");
   var A = { tab: "pantau", isAdmin: false, user: null, ov: [], sid: null, rows: [], from: ymd(new Date()), to: ymd(new Date()) };
